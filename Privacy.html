@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — AIhniara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #F5C842;
+      --yellow-dim: rgba(245,200,66,0.12);
+      --yellow-glow: rgba(245,200,66,0.25);
+      --bg: #0c0c0c;
+      --surface: #141414;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0ede6;
+      --muted: #888;
+      --accent: #F5C842;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245,200,66,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(245,200,66,0.04) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12,12,12,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--yellow);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span { color: var(--yellow); }
+
+    .header-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px 60px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow-dim);
+      border: 1px solid rgba(245,200,66,0.2);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 68px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--yellow);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Divider */
+    .divider {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .divider hr {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* TOC */
+    .toc-wrap {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .toc-list a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+
+    .toc-list a:hover { color: var(--yellow); }
+
+    .toc-list a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+
+    /* Content */
+    .content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.10s; }
+    .section:nth-child(3)  { animation-delay: 0.15s; }
+    .section:nth-child(4)  { animation-delay: 0.20s; }
+    .section:nth-child(5)  { animation-delay: 0.25s; }
+    .section:nth-child(6)  { animation-delay: 0.30s; }
+    .section:nth-child(7)  { animation-delay: 0.35s; }
+    .section:nth-child(8)  { animation-delay: 0.40s; }
+    .section:nth-child(9)  { animation-delay: 0.45s; }
+    .section:nth-child(10) { animation-delay: 0.50s; }
+    .section:nth-child(11) { animation-delay: 0.55s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      background: var(--yellow-dim);
+      border: 1px solid rgba(245,200,66,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      font-size: 15px;
+      color: #b0aca4;
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+
+    ul {
+      list-style: none;
+      margin: 14px 0;
+    }
+
+    ul li {
+      font-size: 15px;
+      color: #b0aca4;
+      padding: 6px 0 6px 22px;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    .highlight-box {
+      background: var(--yellow-dim);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-left: 3px solid var(--yellow);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: #c8c0a8;
+      font-size: 14px;
+    }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--yellow);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .contact-info { flex: 1; min-width: 200px; }
+    .contact-info h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .contact-info p { margin: 0; font-size: 14px; }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover { opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+      max-width: 100%;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 28px;
+      height: 28px;
+      background: var(--yellow);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-text strong { color: var(--text); font-weight: 600; }
+
+    .footer-right {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header { padding: 0 20px; }
+      .hero, .toc-wrap, .content, .divider { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 60px; }
+      h1 { font-size: 36px; }
+      .toc { padding: 20px; }
+      .toc-list { grid-template-columns: 1fr; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+      .contact-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-icon">🛺</div>
+      <div class="logo-text">AI<span>hniara</span></div>
+    </a>
+    <div class="header-badge">Privacy Policy</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Legal Document</div>
+    <h1>Your Privacy,<br><em>Our Commitment.</em></h1>
+    <p class="hero-sub">We believe in full transparency about how your data is collected, used, and protected when you use AIhniara.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Effective Date</span>
+        <span class="meta-value">April 9, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Last Updated</span>
+        <span class="meta-value">April 9, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Jurisdiction</span>
+        <span class="meta-value">India (IT Act, 2000)</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr/></div>
+
+  <div class="toc-wrap">
+    <div class="toc">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-list">
+        <li><a href="#s1">Information We Collect</a></li>
+        <li><a href="#s2">How We Use Your Data</a></li>
+        <li><a href="#s3">Location Data</a></li>
+        <li><a href="#s4">Sharing Your Data</a></li>
+        <li><a href="#s5">Data Retention</a></li>
+        <li><a href="#s6">Your Rights</a></li>
+        <li><a href="#s7">Security</a></li>
+        <li><a href="#s8">Children's Privacy</a></li>
+        <li><a href="#s9">Third-Party Services</a></li>
+        <li><a href="#s10">Policy Changes</a></li>
+        <li><a href="#s11">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="highlight-box">
+      <p>This Privacy Policy applies to the <strong>AIhniara</strong> mobile applications (User App and Driver App) and related services, operated by <strong>AIhniara Tech Pvt Ltd</strong>, based in Aizawl, Mizoram, India. By using our services, you agree to the practices described in this policy.</p>
+    </div>
+
+    <div class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2>Information We Collect</h2>
+      </div>
+      <p>We collect the following categories of information to provide and improve our ride-hailing services:</p>
+      <ul>
+        <li><strong>Account Information:</strong> Phone number, name, and profile details provided during registration.</li>
+        <li><strong>Location Data:</strong> Real-time GPS location when the app is in use, including pickup and drop-off points.</li>
+        <li><strong>Trip Data:</strong> Ride history, fare details, distance, duration, and route information.</li>
+        <li><strong>Device Information:</strong> Device model, operating system version, unique device identifiers, and push notification tokens.</li>
+        <li><strong>Payment Information:</strong> UPI transaction references (we do not store full payment credentials).</li>
+        <li><strong>Communications:</strong> In-app chat messages between users and drivers during active trips.</li>
+        <li><strong>Usage Data:</strong> App interactions, crash reports, and performance analytics.</li>
+        <li><strong>Driver-Specific Data:</strong> Vehicle details, driving hours, online/offline status, and performance scores.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2>How We Use Your Data</h2>
+      </div>
+      <p>Your information is used solely to operate, maintain, and improve AIhniara services:</p>
+      <ul>
+        <li>Matching passengers with nearby available drivers.</li>
+        <li>Calculating fares based on distance, time, and applicable surge pricing.</li>
+        <li>Sending ride status updates, booking confirmations, and push notifications.</li>
+        <li>Enabling real-time communication between users and drivers during trips.</li>
+        <li>Monitoring driver performance, online hours, and compliance with platform policies.</li>
+        <li>Detecting and preventing fraud, abuse, and safety incidents.</li>
+        <li>Responding to complaints, support requests, and SOS alerts.</li>
+        <li>Improving app features, fixing bugs, and analyzing usage patterns.</li>
+        <li>Sending promotional notifications and service updates (with your consent).</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2>Location Data</h2>
+      </div>
+      <p>Location is core to our service. Here is exactly how we handle it:</p>
+      <ul>
+        <li><strong>Foreground Location:</strong> Collected while the app is actively open to display maps, calculate routes, and match drivers.</li>
+        <li><strong>Background Location (Drivers only):</strong> Driver location is tracked while the driver is marked online, even when the app is minimized, to enable real-time dispatch and passenger tracking.</li>
+        <li><strong>Passengers:</strong> Location is only collected while the app is in use for booking a ride or tracking your trip.</li>
+        <li>Location data is transmitted securely to our Firebase backend and is not sold to third parties.</li>
+        <li>You may disable location access in your device settings, but this will prevent core app functionality from working.</li>
+      </ul>
+      <div class="highlight-box">
+        <p>📍 <strong>Driver background location</strong> is used exclusively for ride dispatch and live map display in the admin dashboard. It is never used for advertising or sold to any third party.</p>
+      </div>
+    </div>
+
+    <div class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2>Sharing Your Data</h2>
+      </div>
+      <p>We do not sell your personal data. We share data only in the following limited circumstances:</p>
+      <ul>
+        <li><strong>Between Users and Drivers:</strong> During an active trip, limited information (name, pickup location, ride status) is shared between the matched passenger and driver.</li>
+        <li><strong>Firebase (Google):</strong> Our backend infrastructure — authentication, database, and cloud storage — is powered by Google Firebase.</li>
+        <li><strong>Expo / FCM:</strong> Push notification delivery is handled via Expo's push service and Google Firebase Cloud Messaging.</li>
+        <li><strong>Legal Requirements:</strong> We may disclose data if required by law, court order, or government authority in India.</li>
+        <li><strong>Safety Emergencies:</strong> In the event of an SOS alert or safety incident, relevant data may be shared with emergency services.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2>Data Retention</h2>
+      </div>
+      <p>We retain your data for as long as necessary to provide our services and comply with legal obligations:</p>
+      <ul>
+        <li><strong>Active accounts:</strong> Data is retained for the duration of your account.</li>
+        <li><strong>Trip records:</strong> Retained for up to 2 years for dispute resolution and compliance.</li>
+        <li><strong>Chat messages:</strong> Retained for 90 days after trip completion, then deleted.</li>
+        <li><strong>Deleted accounts:</strong> Personal data is purged within 30 days of account deletion, except where legally required to retain.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2>Your Rights</h2>
+      </div>
+      <p>As a user of AIhniara, you have the following rights regarding your personal data:</p>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+        <li><strong>Correction:</strong> Request correction of inaccurate or incomplete data.</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and associated personal data.</li>
+        <li><strong>Opt-out:</strong> Opt out of promotional push notifications at any time through your device notification settings.</li>
+        <li><strong>Portability:</strong> Request your trip and account data in a portable format.</li>
+      </ul>
+      <p>To exercise any of these rights, please contact us at the email address below.</p>
+    </div>
+
+    <div class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2>Security</h2>
+      </div>
+      <p>We take data security seriously and implement industry-standard measures to protect your information:</p>
+      <ul>
+        <li>All data is transmitted over HTTPS/TLS encrypted connections.</li>
+        <li>Firebase Security Rules restrict data access to authorized users only.</li>
+        <li>Authentication is handled via Firebase Auth with OTP-based phone verification.</li>
+        <li>Sensitive credentials are stored using device-level secure storage (Expo SecureStore).</li>
+        <li>Admin access to user data is restricted to authenticated administrators only.</li>
+      </ul>
+      <div class="highlight-box">
+        <p>⚠️ While we implement strong security measures, no system is 100% secure. If you suspect unauthorized access to your account, please contact us immediately.</p>
+      </div>
+    </div>
+
+    <div class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>AIhniara is not intended for use by individuals under the age of <strong>18</strong>. We do not knowingly collect personal data from minors. If we become aware that a user is under 18, we will immediately deactivate the account and delete associated data. If you believe a minor has registered, please contact us promptly.</p>
+    </div>
+
+    <div class="section" id="s9">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>AIhniara integrates with the following third-party services, each governed by their own privacy policies:</p>
+      <ul>
+        <li><strong>Google Firebase</strong> — Authentication, Firestore database, Realtime Database, and Cloud Storage.</li>
+        <li><strong>Expo / FCM</strong> — Push notification delivery infrastructure.</li>
+        <li><strong>OSRM</strong> — Open-source routing engine for calculating routes and ETAs (no personal data is shared).</li>
+        <li><strong>OpenWeatherMap</strong> — Weather data for surge pricing calculations (no personal data is shared).</li>
+        <li><strong>Nominatim / OpenStreetMap</strong> — Reverse geocoding for address lookup (no personal data is shared).</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s10">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our services or legal requirements. When we make significant changes, we will:</p>
+      <ul>
+        <li>Update the "Last Updated" date at the top of this page.</li>
+        <li>Send a push notification to all registered users and drivers.</li>
+        <li>Display an in-app notice on the next app launch.</li>
+      </ul>
+      <p>Continued use of AIhniara after any changes constitutes your acceptance of the updated policy.</p>
+    </div>
+
+    <div class="section" id="s11">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Contact Us</h2>
+      </div>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please reach out to us:</p>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <h3>AIhniara Tech Pvt Ltd</h3>
+          <p>Aizawl, Mizoram, India — 796001</p>
+        </div>
+        <a class="contact-email" href="mailto:lalrinnghetazote@gmail.com">
+          lalrinnghetazote@gmail.com
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-left">
+      <div class="footer-logo">🛺</div>
+      <div class="footer-text">
+        <strong>AIhniara Tech Pvt Ltd</strong> · Aizawl, Mizoram, India
+      </div>
+    </div>
+    <div class="footer-right">© 2026 AIhniara. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
